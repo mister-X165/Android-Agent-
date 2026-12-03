@@ -1,0 +1,21 @@
+# Gradle / Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keystores (не храним ключи в репозитории)
+*.jks
+*.keystore
+!debug.keystore
