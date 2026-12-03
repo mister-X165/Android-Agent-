@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Голова агента -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,44 h36 a5,5 0 0 1 5,5 v18 a5,5 0 0 1 -5,5 h-36 a5,5 0 0 1 -5,-5 v-18 a5,5 0 0 1 5,-5 z" />
+
+    <!-- Антенна -->
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M52,36 h4 v8 h-4 z" />
+    <path
+        android:fillColor="#FFD54F"
+        android:pathData="M54,32 m-3,0 a3,3 0 1 1 6,0 a3,3 0 1 1 -6,0" />
+
+    <!-- Глаза -->
+    <path
+        android:fillColor="#00695C"
+        android:pathData="M45,52 m-3.5,0 a3.5,3.5 0 1 1 7,0 a3.5,3.5 0 1 1 -7,0" />
+    <path
+        android:fillColor="#00695C"
+        android:pathData="M63,52 m-3.5,0 a3.5,3.5 0 1 1 7,0 a3.5,3.5 0 1 1 -7,0" />
+
+</vector>
