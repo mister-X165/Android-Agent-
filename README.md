@@ -47,6 +47,15 @@ LocalAgent — автономный агент для Android, который:
 | [Деплой моделей](docs/06-models.md) | Матрица моделей, квантование, калибровка по классам устройств |
 | [План работ](docs/07-roadmap.md) | 5 этапов, ~14 недель, Definition of Done |
 | [Приёмка](docs/08-acceptance.md) | Критерии приёмки и 10 типовых сценариев |
+| [Сборка и релизы](docs/09-release-guide.md) | Как собрать APK и выпустить релиз за 2 минуты |
+
+## Сборка и релиз
+
+- Скелет ядра: собираемый Android-проект в [`android/`](android/) (AGP 8.5.2, Kotlin 1.9.24, Gradle 8.9, minSdk 28, Java 17).
+- CI: шаблон workflow — [`templates/release-workflow.yml`](templates/release-workflow.yml). Скопируйте его содержимое в `.github/workflows/release.yml` (один раз, 1 минута) — после этого при пуше тега `v*` APK собирается и прикрепляется к релизу автоматически.
+- Пошаговая инструкция: [docs/09-release-guide.md](docs/09-release-guide.md).
+- Базовый APK **не содержит разрешения `INTERNET`** — исходящий трафик невозможен (NFR-7).
+- Локальная сборка: `cd android && gradle assembleRelease` (JDK 17 + Android SDK API 34).
 
 ## Целевая аудитория
 
@@ -62,4 +71,7 @@ LocalAgent — автономный агент для Android, который:
 
 ## Статус
 
-Проект на стадии планирования. Дорожная карта и открытые задачи — в [Issues](../../issues).
+- Документация v1.0 готова (docs/01–09).
+- MVP-скелет ядра Android собирается: AIDL-контракт `ILocalAgentPlugin`, заготовки Task Router / Model Manager / Action Layer, ресурсы, иконка.
+- CI-сборка APK к релизу: активируйте workflow из `templates/release-workflow.yml` (docs/09, п. 0).
+- Дорожная карта и задачи — в [Issues](../../issues).
