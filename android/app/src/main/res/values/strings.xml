@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">LocalAgent</string>
+    <string name="status_placeholder">Ядро запущено…</string>
+    <string name="status_ready">Сборка %1$s · модель: %2$s · план: %3$d шаг(ов)</string>
+    <string name="home_hint">MVP-сборка ядра. Чат, модули и локальная SLM подключаются по плану Этапов 1–5 (docs/07-roadmap.md). В сборке нет разрешения INTERNET — трафик наружу невозможен.</string>
+    <string name="accessibility_service_label">LocalAgent Action Layer</string>
+    <string name="accessibility_service_description">Служба специальных возможностей для автоматизации действий пользователя (Этап 3). Работает полностью локально, без сети.</string>
+</resources>
