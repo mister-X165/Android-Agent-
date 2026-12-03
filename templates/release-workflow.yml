@@ -1,0 +1,72 @@
+# ============================================================================
+# ШАБЛОН CI-WORKFLOW СБОРКИ APK.
+#
+# GitHub не даёт плагину писать в .github/workflows/, поэтому файл лежит здесь.
+# АКТИВАЦИЯ (1 минута): скопируйте ВСЁ содержимое этого файла в
+#   .github/workflows/release.yml
+# через веб-интерфейс GitHub: Add file -> Create new file ->
+#   введите путь ".github/workflows/release.yml" -> вставьте содержимое -> Commit.
+# После этого CI будет работать автоматически (см. docs/09-release-guide.md).
+# ============================================================================
+
+name: Release APK
+
+# Сборка APK и прикрепление его к GitHub Release.
+# Триггер: пуш тега v* (в т.ч. при публикации релиза в UI) или ручной запуск.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    name: Build & attach APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build release APK
+        working-directory: android
+        env:
+          RELEASE_VERSION: ${{ github.ref_name }}
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Prepare artifact
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          test -f android/app/build/outputs/apk/release/app-release.apk
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk "dist/LocalAgent-${VERSION}.apk"
+          ls -lh dist/
+
+      - name: Upload workflow artifact (always)
+        uses: actions/upload-artifact@v4
+        with:
+          name: LocalAgent-apk
+          path: dist/*.apk
+          if-no-files-found: error
+
+      - name: Attach APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.apk
+          fail_on_unmatched_files: true
+          generate_release_notes: true
